@@ -123,4 +123,8 @@ public static class RcaInEvName
 
 	public static readonly StringName JoystickLeftPress = new("joystick_left_press");
 	public static readonly StringName JoystickRightPress = new("joystick_right_press");
+
+	public static readonly StringName SpeedModfierHigh = new("speed_modifier_high");
+
+	public static readonly StringName SpeedModifierLow = new("speed_modifier_low");
 }
