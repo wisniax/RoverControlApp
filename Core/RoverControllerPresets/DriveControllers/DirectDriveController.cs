@@ -29,11 +29,11 @@ public class DirectDriveController : IRoverDriveController
 		RcaInEvName.RoverMoveLeft,
 		RcaInEvName.RoverMoveDown,
 		RcaInEvName.RoverMoveUp,
+		RcaInEvName.SpeedModfierHigh,
+		RcaInEvName.SpeedModifierLow,
 	];
 
-	public static float SpeedModifier => LocalSettings.Singleton.SpeedLimiter.Enabled
-		? LocalSettings.Singleton.SpeedLimiter.MaxSpeed
-		: 1f;
+	public static float SpeedModifier => LocalSettings.Singleton.SpeedLimiter.Enabled ? LocalSettings.Singleton.SpeedLimiter.MaxSpeed: 1f;
 
 	public RoverControl CalculateMoveVector(in InputEvent inputEvent, DualSeatEvent.InputDevice targetInputDevice, in RoverControl lastState)
 	{
@@ -108,19 +108,30 @@ public class DirectDriveController : IRoverDriveController
 			DualSeatEvent.GetName(RcaInEvName.RoverMoveLeft, targetInputDevice)
 		);
 
-		Vector3 vec = kinematicMode switch
+		float keyboardSpeedModifier = 0.5f;
+		if (Input.IsActionPressed(DualSeatEvent.GetName(RcaInEvName.SpeedModifierLow, targetInputDevice), exactMatch: true))
 		{
-			KinematicMode.Ackermann => new(forward, turn, 0f),
-			KinematicMode.Crab => new(forward, turn, 0f),
-			KinematicMode.Spinner => new(forward, 0f, 0f),
-			_ => Vector3.Zero
-		};
+			keyboardSpeedModifier = 0.25f;
+		}
+		else if (Input.IsActionPressed(DualSeatEvent.GetName(RcaInEvName.SpeedModfierHigh, targetInputDevice), exactMatch: true))
+		{
+			keyboardSpeedModifier = 1.0f;
+		}
 
-		
-		float keyboardSpeedModifier = Input.IsKeyPressed(Key.Shift) ? 1f : 0.5f;
-		vec.X *= keyboardSpeedModifier * SpeedModifier;
+		switch (kinematicMode)
+		{
+			case KinematicMode.Ackermann:
+				return new Vector3(forward * keyboardSpeedModifier * SpeedModifier, turn, 0f);
 
-		return vec;
+			case KinematicMode.Crab:
+				return new Vector3(forward * keyboardSpeedModifier * SpeedModifier, turn * keyboardSpeedModifier * SpeedModifier, 0f);
+			
+			case KinematicMode.Spinner:
+				return new Vector3(turn * keyboardSpeedModifier * SpeedModifier, 0f, 0f);
+			
+			default:
+				return Vector3.Zero;
+		}
 	}
 
 	public KinematicMode OperateKinematicMode(in InputEvent inputEvent, DualSeatEvent.InputDevice targetInputDevice, in RoverControl lastState)
