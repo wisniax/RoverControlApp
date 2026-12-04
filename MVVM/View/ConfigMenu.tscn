@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://cl2hfp6qest3c"]
+
+[ext_resource type="Script" uid="uid://bg5326ykpps3x" path="res://MVVM/ViewModel/ConfigMenu.cs" id="1_eewab"]
+
+[node name="ConfigMenu" type="Panel" unique_id=1074875928 node_paths=PackedStringArray("ApplyButton", "Brightness", "Placeholder1", "Placeholder2")]
+custom_minimum_size = Vector2(150, 200)
+custom_maximum_size = Vector2(150, -1)
+propagate_maximum_size = true
+offset_right = 150.0
+offset_bottom = 200.0
+script = ExtResource("1_eewab")
+ApplyButton = NodePath("ApplyButton")
+Brightness = NodePath("List/Brightness")
+Placeholder1 = NodePath("List/Placeholder1")
+Placeholder2 = NodePath("List/Placeholder2")
+
+[node name="List" type="VBoxContainer" parent="." unique_id=1383491008]
+custom_minimum_size = Vector2(140, 0)
+custom_maximum_size = Vector2(140, -1)
+layout_mode = 0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 145.0
+offset_bottom = 142.0
+
+[node name="BrightnessLabel" type="Label" parent="List" unique_id=1078106349]
+layout_mode = 2
+text = "Brightness"
+horizontal_alignment = 1
+
+[node name="Brightness" type="HSlider" parent="List" unique_id=30036574]
+layout_mode = 2
+min_value = 5.0
+value = 5.0
+
+[node name="PlaceholderLabel1" type="Label" parent="List" unique_id=1123886269]
+layout_mode = 2
+text = "-"
+horizontal_alignment = 1
+
+[node name="Placeholder1" type="HSlider" parent="List" unique_id=365434928]
+layout_mode = 2
+
+[node name="PlaceholderLabel2" type="Label" parent="List" unique_id=348616116]
+layout_mode = 2
+text = "-"
+horizontal_alignment = 1
+
+[node name="Placeholder2" type="HSlider" parent="List" unique_id=571779629]
+layout_mode = 2
+
+[node name="ApplyButton" type="Button" parent="." unique_id=86290753]
+custom_minimum_size = Vector2(140, 30)
+custom_maximum_size = Vector2(140, 30)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -145.0
+offset_top = -35.0
+offset_right = -5.0
+offset_bottom = -5.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Apply"
+
+[connection signal="pressed" from="ApplyButton" to="." method="applyChanges"]
