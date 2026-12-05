@@ -2,14 +2,13 @@
 
 [ext_resource type="Script" uid="uid://bg5326ykpps3x" path="res://MVVM/ViewModel/ConfigMenu.cs" id="1_eewab"]
 
-[node name="ConfigMenu" type="Panel" unique_id=1074875928 node_paths=PackedStringArray("IndicatorBrightnessSlider", "Placeholder1", "Placeholder2")]
+[node name="ConfigMenu" type="Panel" unique_id=1074875928 node_paths=PackedStringArray("IndicatorBrightnessSlider", "Placeholder1")]
 custom_minimum_size = Vector2(150, 200)
 offset_right = 180.0
 offset_bottom = 200.0
 script = ExtResource("1_eewab")
 IndicatorBrightnessSlider = NodePath("List/Brightness")
 Placeholder1 = NodePath("List/Placeholder1")
-Placeholder2 = NodePath("List/Placeholder2")
 
 [node name="List" type="VBoxContainer" parent="." unique_id=1383491008]
 custom_minimum_size = Vector2(140, 0)
@@ -31,19 +30,13 @@ min_value = 5.0
 value = 5.0
 
 [node name="PlaceholderLabel1" type="Label" parent="List" unique_id=1123886269]
+visible = false
 layout_mode = 2
 text = "-"
 horizontal_alignment = 1
 
-[node name="Placeholder1" type="HSlider" parent="List" unique_id=365434928]
-layout_mode = 2
-
-[node name="PlaceholderLabel2" type="Label" parent="List" unique_id=348616116]
-layout_mode = 2
-text = "-"
-horizontal_alignment = 1
-
-[node name="Placeholder2" type="TextEdit" parent="List" unique_id=74504000]
+[node name="Placeholder1" type="TextEdit" parent="List" unique_id=74504000]
+visible = false
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 theme_override_font_sizes/font_size = 12

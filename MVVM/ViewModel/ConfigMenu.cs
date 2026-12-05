@@ -14,13 +14,18 @@ public partial class ConfigMenu : Panel
     [Export]
     private HSlider IndicatorBrightnessSlider = null!;
     [Export]
-    private HSlider Placeholder1 = null!;
-    [Export]
-    private TextEdit Placeholder2 = null!;
+    private TextEdit Placeholder1 = null!;
 
     private bool[] SettingChanged = new bool[(int)ConfigSetting.Size];
 
     private Func<Task>[] SettingChangedActions = [];
+
+    private enum ConfigSetting
+    {
+        IndicatorBrightness,
+        Placeholder1,
+        Size
+    }
 
 	public override void _Ready()
 	{
@@ -28,16 +33,14 @@ public partial class ConfigMenu : Panel
 
         SettingChangedActions = [
             OnIndicatorBrightnessChanged,
-            null!,
-            null!
+            OnPlaceholder1Changed
         ];
 	}
 
 	public override void _EnterTree()
 	{
 		IndicatorBrightnessSlider.DragEnded += _ => MarkChanged(ConfigSetting.IndicatorBrightness);
-        Placeholder1.DragEnded +=  _ => MarkChanged(ConfigSetting.Placeholder1);
-        Placeholder2.TextChanged += () => MarkChanged(ConfigSetting.Placeholder2);
+        Placeholder1.TextChanged += () => MarkChanged(ConfigSetting.Placeholder1);
 	}
 
     private void MarkChanged(ConfigSetting setting)
@@ -67,14 +70,6 @@ public partial class ConfigMenu : Panel
         }
     }
 
-    private enum ConfigSetting
-    {
-        IndicatorBrightness,
-        Placeholder1,
-        Placeholder2,
-        Size
-    }
-
     private async Task OnIndicatorBrightnessChanged()
     {
         MqttClasses.IndicatorBrightness brightness = new MqttClasses.IndicatorBrightness
@@ -84,5 +79,10 @@ public partial class ConfigMenu : Panel
 
         await MqttNode.Singleton.EnqueueMessageAsync(LocalSettings.Singleton.Mqtt.TopicIndicatorBrightness,
             JsonSerializer.Serialize(brightness));
+    }
+
+    private async Task OnPlaceholder1Changed()
+    {
+        return;
     }
 }
