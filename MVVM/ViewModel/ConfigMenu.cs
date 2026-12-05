@@ -14,24 +14,36 @@ public partial class ConfigMenu : Panel
     [Export]
     private HSlider IndicatorBrightnessSlider = null!;
     [Export]
-    private HSlider Placeholder1Slider = null!;
+    private HSlider Placeholder1 = null!;
     [Export]
-    private HSlider Placeholder2Slider = null!;
+    private TextEdit Placeholder2 = null!;
 
-    private double[] SettingValues = [];
+    private bool[] SettingChanged = new bool[(int)ConfigSetting.Size];
+
+    private Func<Task>[] SettingChangedActions = [];
 
 	public override void _Ready()
 	{
-		IndicatorBrightnessSlider.Value = 50;
-        Placeholder1Slider.Value = 50;
-        Placeholder2Slider.Value = 50;
+        Array.Fill(SettingChanged, false);
 
-        SettingValues = [
-            IndicatorBrightnessSlider.Value,
-            Placeholder1Slider.Value,
-            Placeholder2Slider.Value
+        SettingChangedActions = [
+            OnIndicatorBrightnessChanged,
+            null!,
+            null!
         ];
 	}
+
+	public override void _EnterTree()
+	{
+		IndicatorBrightnessSlider.DragEnded += _ => MarkChanged(ConfigSetting.IndicatorBrightness);
+        Placeholder1.DragEnded +=  _ => MarkChanged(ConfigSetting.Placeholder1);
+        Placeholder2.TextChanged += () => MarkChanged(ConfigSetting.Placeholder2);
+	}
+
+    private void MarkChanged(ConfigSetting setting)
+    {
+        SettingChanged[(int)setting] = true;
+    }
 
     public void setVisible(bool toggled_on)
     {
@@ -40,31 +52,37 @@ public partial class ConfigMenu : Panel
 
     public void applyChanges()
     {
-        if (SettingValues[(int)ConfigSetting.IndicatorBrightness] != IndicatorBrightnessSlider.Value)
-            ApplyIndicatorBrightnessChange();
-    }
-
-    private async Task OnIndicatorBrightnessChanged(MqttClasses.IndicatorBrightness arg)
-    {
-        await MqttNode.Singleton.EnqueueMessageAsync(LocalSettings.Singleton.Mqtt.TopicIndicatorBrightness,
-            JsonSerializer.Serialize(arg));
-        GD.Print("Sent Message");
+        for (int i=0; i<(int)ConfigSetting.Size; i++)
+        {
+            if (SettingChanged[i])
+            {
+                if (SettingChangedActions[i] == null) 
+                {
+                    EventLogger.LogMessage("ConfigMenu", EventLogger.LogLevel.Error, "Null function reference");
+                    continue;
+                }
+                SettingChangedActions[i]();
+                SettingChanged[i] = false;
+            }
+        }
     }
 
     private enum ConfigSetting
     {
         IndicatorBrightness,
         Placeholder1,
-        Placeholder2
+        Placeholder2,
+        Size
     }
 
-    private void ApplyIndicatorBrightnessChange()
+    private async Task OnIndicatorBrightnessChanged()
     {
-        SettingValues[(int)ConfigSetting.IndicatorBrightness] = IndicatorBrightnessSlider.Value;
         MqttClasses.IndicatorBrightness brightness = new MqttClasses.IndicatorBrightness
         {
             brightness_value = (byte)IndicatorBrightnessSlider.Value
         };
-        _ = OnIndicatorBrightnessChanged(brightness);
+
+        await MqttNode.Singleton.EnqueueMessageAsync(LocalSettings.Singleton.Mqtt.TopicIndicatorBrightness,
+            JsonSerializer.Serialize(brightness));
     }
 }

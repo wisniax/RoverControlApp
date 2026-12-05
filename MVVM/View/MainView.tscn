@@ -293,6 +293,7 @@ shortcut = SubResource("Shortcut_gr50h")
 text = "SETTINGS"
 
 [node name="ConfigMenu" parent="." unique_id=1074875928 instance=ExtResource("17_exayt")]
+visible = false
 layout_mode = 0
 offset_left = 512.0
 offset_top = 1.0

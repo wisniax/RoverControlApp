@@ -2,18 +2,18 @@
 
 [ext_resource type="Script" uid="uid://bg5326ykpps3x" path="res://MVVM/ViewModel/ConfigMenu.cs" id="1_eewab"]
 
-[node name="ConfigMenu" type="Panel" unique_id=1074875928 node_paths=PackedStringArray("IndicatorBrightnessSlider", "Placeholder1Slider", "Placeholder2Slider")]
+[node name="ConfigMenu" type="Panel" unique_id=1074875928 node_paths=PackedStringArray("IndicatorBrightnessSlider", "Placeholder1", "Placeholder2")]
 custom_minimum_size = Vector2(150, 200)
-propagate_maximum_size = true
 offset_right = 180.0
 offset_bottom = 200.0
 script = ExtResource("1_eewab")
 IndicatorBrightnessSlider = NodePath("List/Brightness")
-Placeholder1Slider = NodePath("List/Placeholder1")
-Placeholder2Slider = NodePath("List/Placeholder2")
+Placeholder1 = NodePath("List/Placeholder1")
+Placeholder2 = NodePath("List/Placeholder2")
 
 [node name="List" type="VBoxContainer" parent="." unique_id=1383491008]
 custom_minimum_size = Vector2(140, 0)
+propagate_maximum_size = false
 layout_mode = 0
 offset_left = 5.0
 offset_top = 5.0
@@ -43,8 +43,11 @@ layout_mode = 2
 text = "-"
 horizontal_alignment = 1
 
-[node name="Placeholder2" type="HSlider" parent="List" unique_id=571779629]
+[node name="Placeholder2" type="TextEdit" parent="List" unique_id=74504000]
+custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
+theme_override_font_sizes/font_size = 12
+placeholder_text = "placeholder"
 
 [node name="ApplyButton" type="Button" parent="." unique_id=86290753]
 custom_minimum_size = Vector2(140, 30)
