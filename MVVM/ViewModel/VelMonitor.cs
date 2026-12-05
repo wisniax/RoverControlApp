@@ -56,7 +56,7 @@ public partial class VelMonitor : Panel
 		LocalSettings.Singleton.Disconnect(LocalSettings.SignalName.PropagatedPropertyChanged, Callable.From<StringName, StringName, Variant, Variant>(OnSettingsPropertyChanged));
 		MqttNode.Singleton.MessageReceivedAsync -= VelInfoChanged;
 	}
-
+	/**
 	public override void _Process(double delta)
 	{
 		foreach (var i in _lastUpdate)
@@ -96,7 +96,7 @@ public partial class VelMonitor : Panel
 
 		}
 	}
-
+	*/
 	void OnSettingsPropertyChanged(StringName category, StringName name, Variant oldValue, Variant newValue)
 	{
 		if (category != nameof(WheelData)) return;

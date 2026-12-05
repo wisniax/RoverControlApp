@@ -381,5 +381,10 @@ namespace RoverControlApp.Core
 			public long Timestamp { get; set; }
 		}
 
+		public class IndicatorBrightness
+		{
+			public byte brightness_value { get; set; }
+			public long Timestamp { get; set; } = DateTimeOffset.Now.ToUnixTimeMilliseconds();
+		}
 	}
 }

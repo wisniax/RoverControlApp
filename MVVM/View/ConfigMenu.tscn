@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://cl2hfp6qest3c"]
+
+[ext_resource type="Script" uid="uid://bg5326ykpps3x" path="res://MVVM/ViewModel/ConfigMenu.cs" id="1_eewab"]
+
+[node name="ConfigMenu" type="Panel" unique_id=1074875928 node_paths=PackedStringArray("IndicatorBrightnessSlider", "Placeholder1")]
+custom_minimum_size = Vector2(150, 200)
+offset_right = 180.0
+offset_bottom = 200.0
+script = ExtResource("1_eewab")
+IndicatorBrightnessSlider = NodePath("List/Brightness")
+Placeholder1 = NodePath("List/Placeholder1")
+
+[node name="List" type="VBoxContainer" parent="." unique_id=1383491008]
+custom_minimum_size = Vector2(140, 0)
+propagate_maximum_size = false
+layout_mode = 0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 174.0
+offset_bottom = 142.0
+
+[node name="BrightnessLabel" type="Label" parent="List" unique_id=1078106349]
+layout_mode = 2
+text = "Indicator Brightness"
+horizontal_alignment = 1
+
+[node name="Brightness" type="HSlider" parent="List" unique_id=30036574]
+layout_mode = 2
+min_value = 5.0
+value = 5.0
+
+[node name="PlaceholderLabel1" type="Label" parent="List" unique_id=1123886269]
+visible = false
+layout_mode = 2
+text = "-"
+horizontal_alignment = 1
+
+[node name="Placeholder1" type="TextEdit" parent="List" unique_id=74504000]
+visible = false
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+placeholder_text = "placeholder"
+
+[node name="ApplyButton" type="Button" parent="." unique_id=86290753]
+custom_minimum_size = Vector2(140, 30)
+custom_maximum_size = Vector2(-1, 30)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = -35.0
+offset_right = 175.0
+offset_bottom = -5.0
+grow_vertical = 0
+text = "Apply"
+
+[connection signal="pressed" from="ApplyButton" to="." method="applyChanges"]
