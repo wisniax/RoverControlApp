@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://qhxw5cl42q3p" path="res://MVVM/ViewModel/MaxSizeContainer.cs" id="13_0svft"]
 [ext_resource type="PackedScene" uid="uid://cb4iwcuigx2m0" path="res://MVVM/View/InputHelpMaster.tscn" id="13_1wevo"]
 [ext_resource type="PackedScene" uid="uid://c78k3jqowm3q0" path="res://MVVM/View/BatteryMonitor.tscn" id="13_gec13"]
+[ext_resource type="PackedScene" uid="uid://cl2hfp6qest3c" path="res://MVVM/View/ConfigMenu.tscn" id="17_exayt"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w78xs"]
 bg_color = Color(0, 0, 0, 0.501961)
@@ -250,6 +251,11 @@ text = "RTSP Capture"
 custom_minimum_size = Vector2(16, 0)
 layout_mode = 2
 
+[node name="ShowConfigMenu" type="Button" parent="HBoxContainer" unique_id=515964685]
+layout_mode = 2
+toggle_mode = true
+text = "CONFIG"
+
 [node name="ShowMissionControl" type="Button" parent="HBoxContainer" unique_id=1662982871]
 layout_mode = 2
 focus_mode = 0
@@ -285,6 +291,14 @@ focus_mode = 0
 toggle_mode = true
 shortcut = SubResource("Shortcut_gr50h")
 text = "SETTINGS"
+
+[node name="ConfigMenu" parent="." unique_id=1074875928 instance=ExtResource("17_exayt")]
+visible = false
+layout_mode = 0
+offset_left = 512.0
+offset_top = 1.0
+offset_right = 735.0
+offset_bottom = 201.0
 
 [node name="MissionControl" parent="." unique_id=1671618797 instance=ExtResource("4_wrhi8")]
 visible = false
@@ -368,6 +382,7 @@ offset_bottom = -40.0
 
 [connection signal="pressed" from="HBoxContainer/BackCapture" to="." method="OnBackCapture"]
 [connection signal="pressed" from="HBoxContainer/RTSPCapture" to="." method="OnRTSPCapture"]
+[connection signal="toggled" from="HBoxContainer/ShowConfigMenu" to="ConfigMenu" method="setVisible"]
 [connection signal="button_down" from="HBoxContainer/ShowMissionControl" to="MissionControl" method="SaveSizeAndPos"]
 [connection signal="toggled" from="HBoxContainer/ShowMissionControl" to="MissionControl" method="set_visible"]
 [connection signal="toggled" from="HBoxContainer/ShowVelMonitor" to="VelMonitor" method="set_visible"]
