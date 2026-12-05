@@ -2,30 +2,27 @@
 
 [ext_resource type="Script" uid="uid://bg5326ykpps3x" path="res://MVVM/ViewModel/ConfigMenu.cs" id="1_eewab"]
 
-[node name="ConfigMenu" type="Panel" unique_id=1074875928 node_paths=PackedStringArray("ApplyButton", "Brightness", "Placeholder1", "Placeholder2")]
+[node name="ConfigMenu" type="Panel" unique_id=1074875928 node_paths=PackedStringArray("IndicatorBrightnessSlider", "Placeholder1Slider", "Placeholder2Slider")]
 custom_minimum_size = Vector2(150, 200)
-custom_maximum_size = Vector2(150, -1)
 propagate_maximum_size = true
-offset_right = 150.0
+offset_right = 180.0
 offset_bottom = 200.0
 script = ExtResource("1_eewab")
-ApplyButton = NodePath("ApplyButton")
-Brightness = NodePath("List/Brightness")
-Placeholder1 = NodePath("List/Placeholder1")
-Placeholder2 = NodePath("List/Placeholder2")
+IndicatorBrightnessSlider = NodePath("List/Brightness")
+Placeholder1Slider = NodePath("List/Placeholder1")
+Placeholder2Slider = NodePath("List/Placeholder2")
 
 [node name="List" type="VBoxContainer" parent="." unique_id=1383491008]
 custom_minimum_size = Vector2(140, 0)
-custom_maximum_size = Vector2(140, -1)
 layout_mode = 0
 offset_left = 5.0
 offset_top = 5.0
-offset_right = 145.0
+offset_right = 174.0
 offset_bottom = 142.0
 
 [node name="BrightnessLabel" type="Label" parent="List" unique_id=1078106349]
 layout_mode = 2
-text = "Brightness"
+text = "Indicator Brightness"
 horizontal_alignment = 1
 
 [node name="Brightness" type="HSlider" parent="List" unique_id=30036574]
@@ -51,18 +48,15 @@ layout_mode = 2
 
 [node name="ApplyButton" type="Button" parent="." unique_id=86290753]
 custom_minimum_size = Vector2(140, 30)
-custom_maximum_size = Vector2(140, 30)
+custom_maximum_size = Vector2(-1, 30)
 layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
+anchors_preset = 2
 anchor_top = 1.0
-anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -145.0
+offset_left = 5.0
 offset_top = -35.0
-offset_right = -5.0
+offset_right = 175.0
 offset_bottom = -5.0
-grow_horizontal = 0
 grow_vertical = 0
 text = "Apply"
 
