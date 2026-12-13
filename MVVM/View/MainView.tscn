@@ -92,10 +92,13 @@ expand_mode = 2
 
 [node name="GrzybUIDis" parent="." unique_id=859294310 node_paths=PackedStringArray("Animator") instance=ExtResource("3_mtbtk")]
 layout_mode = 1
-offset_left = 35.0
+anchors_preset = -1
+anchor_right = 0.15100001
+anchor_bottom = 0.046000004
+offset_left = 3.0
 offset_top = 4.0
-offset_right = 35.0
-offset_bottom = 4.0
+offset_right = -0.25401306
+offset_bottom = 0.19199753
 script = ExtResource("4_2nwr4")
 Animator = NodePath("RoverMode/AnimationPlayer")
 BackgroundNodePath = NodePath("RoverMode/Background")
@@ -103,18 +106,23 @@ LabelNodePath = NodePath("RoverMode/Label")
 
 [node name="RoverMode" parent="GrzybUIDis" index="0"]
 custom_minimum_size = Vector2(170, 26)
-offset_left = -31.0
-offset_right = 188.0
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.026000977
+offset_bottom = 0.0
 
 [node name="RoverModeUIDis" parent="." unique_id=1641741377 node_paths=PackedStringArray("Animator") instance=ExtResource("3_mtbtk")]
 layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
+anchors_preset = -1
+anchor_left = 0.84300005
+anchor_top = 0.006
 anchor_right = 1.0
-offset_left = -181.0
-offset_top = 4.0
-offset_right = -181.0
-offset_bottom = 4.0
+anchor_bottom = 0.046000004
+offset_left = 0.17791748
+offset_top = 0.11199999
+offset_right = -3.0
+offset_bottom = 0.19199753
 grow_horizontal = 0
 script = ExtResource("4_bwker")
 Animator = NodePath("RoverMode/AnimationPlayer")
@@ -123,19 +131,28 @@ LabelNodePath = NodePath("RoverMode/Label")
 
 [node name="RoverMode" parent="RoverModeUIDis" index="0"]
 custom_minimum_size = Vector2(180, 26)
-offset_left = -2.0
-offset_right = 178.0
+anchors_preset = -1
+anchor_left = -0.011000001
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -0.041999817
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="DriveModeUIDis" parent="." unique_id=1697598035 node_paths=PackedStringArray("_panelContainer", "Animator") instance=ExtResource("3_mtbtk")]
 visible = false
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 1.0
+anchor_left = 0.84300005
+anchor_top = 0.056
 anchor_right = 1.0
-offset_left = -181.0
-offset_top = 36.0
-offset_right = -181.0
-offset_bottom = 36.0
+anchor_bottom = 0.096
+offset_left = 0.17791748
+offset_top = -0.288002
+offset_right = -3.0
+offset_bottom = -0.20800018
 grow_horizontal = 0
 script = ExtResource("6_j447r")
 _panelContainer = NodePath("RoverMode")
@@ -145,19 +162,26 @@ LabelNodePath = NodePath("RoverMode/Label")
 
 [node name="RoverMode" parent="DriveModeUIDis" index="0"]
 custom_minimum_size = Vector2(180, 26)
-offset_left = -2.0
-offset_right = 178.0
+anchors_preset = -1
+anchor_left = -0.011000001
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -0.041999817
+offset_right = 0.0
+offset_bottom = 0.0
 
 [node name="SpeedLimiterUIDis" parent="." unique_id=1620510534 node_paths=PackedStringArray("Animator") instance=ExtResource("3_mtbtk")]
 visible = false
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 1.0
+anchor_left = 0.84300005
+anchor_top = 0.105000004
 anchor_right = 1.0
-offset_left = -181.0
-offset_top = 68.0
-offset_right = -181.0
-offset_bottom = 68.0
+anchor_bottom = 0.14500001
+offset_left = 0.17791748
+offset_top = -0.040000916
+offset_right = -3.0
+offset_bottom = 0.039993286
 grow_horizontal = 0
 script = ExtResource("7_ssyiv")
 Animator = NodePath("RoverMode/AnimationPlayer")
@@ -166,21 +190,29 @@ LabelNodePath = NodePath("RoverMode/Label")
 
 [node name="RoverMode" parent="SpeedLimiterUIDis" index="0"]
 custom_minimum_size = Vector2(180, 26)
-offset_left = -2.0
-offset_right = 178.0
+anchors_preset = -1
+anchor_left = -0.011000001
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -0.041999817
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Background" parent="SpeedLimiterUIDis/RoverMode" index="0"]
 color = Color(0.321569, 0.792157, 0.956863, 1)
 
 [node name="DualSeatSlaveUIDis" parent="." unique_id=1395538547 node_paths=PackedStringArray("Animator") instance=ExtResource("3_mtbtk")]
 layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -371.0
+anchors_preset = -1
+anchor_left = 0.679
+anchor_right = 0.83400005
+anchor_bottom = 0.046000004
+offset_left = -0.56604004
 offset_top = 4.0
-offset_right = -371.0
-offset_bottom = 4.0
+offset_right = 0.56396484
+offset_bottom = 0.19199753
 grow_horizontal = 0
 script = ExtResource("8_yrt6e")
 Animator = NodePath("RoverMode/AnimationPlayer")
@@ -188,7 +220,13 @@ BackgroundNodePath = NodePath("RoverMode/Background")
 LabelNodePath = NodePath("RoverMode/Label")
 
 [node name="RoverMode" parent="DualSeatSlaveUIDis" index="0"]
-offset_right = 180.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="MissonStatusUIDis" parent="." unique_id=1874022150 node_paths=PackedStringArray("Animator") instance=ExtResource("3_mtbtk")]
 visible = false
