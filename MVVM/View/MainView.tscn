@@ -208,32 +208,36 @@ offset_right = 210.0
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1560302731]
 layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
+anchors_preset = -1
+anchor_left = 0.32700002
+anchor_top = 0.952
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -85.0
-offset_top = -40.0
+offset_left = -0.35803223
+offset_top = 0.104003906
 grow_horizontal = 0
 grow_vertical = 0
 
 [node name="BackCapture" type="Button" parent="HBoxContainer" unique_id=1659605741]
 layout_mode = 2
+size_flags_horizontal = 3
 focus_mode = 0
 text = "BackCapture"
 
 [node name="RTSPCapture" type="Button" parent="HBoxContainer" unique_id=196676825]
 layout_mode = 2
+size_flags_horizontal = 3
 focus_mode = 0
 text = "RTSP Capture"
 
 [node name="Separator" type="Control" parent="HBoxContainer" unique_id=1848501027]
 custom_minimum_size = Vector2(16, 0)
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="ShowVisualizer" type="Button" parent="HBoxContainer" unique_id=820008442]
 layout_mode = 2
+size_flags_horizontal = 3
 focus_mode = 0
 toggle_mode = true
 shortcut = SubResource("Shortcut_psw5f")
@@ -242,6 +246,7 @@ text = "3D VISUALIZER"
 [node name="ShowMissionControl" type="Button" parent="HBoxContainer" unique_id=1662982871]
 visible = false
 layout_mode = 2
+size_flags_horizontal = 3
 focus_mode = 0
 toggle_mode = true
 shortcut = SubResource("Shortcut_psw5f")
@@ -249,6 +254,7 @@ text = "MISSION CONTROL"
 
 [node name="ShowVelMonitor" type="Button" parent="HBoxContainer" unique_id=594729781]
 layout_mode = 2
+size_flags_horizontal = 3
 focus_mode = 0
 toggle_mode = true
 shortcut = SubResource("Shortcut_x20sx")
@@ -257,13 +263,16 @@ text = "VEL MONITOR"
 [node name="ShowBatteryMonitor" type="Button" parent="HBoxContainer" unique_id=486639607]
 custom_minimum_size = Vector2(140, 0)
 layout_mode = 2
+size_flags_horizontal = 3
 focus_mode = 0
 toggle_mode = true
 shortcut = SubResource("Shortcut_x20sx")
 text = "BATTERY"
 
 [node name="ShowZedMonitor" type="Button" parent="HBoxContainer" unique_id=1503551608]
+visible = false
 layout_mode = 2
+size_flags_horizontal = 3
 focus_mode = 0
 toggle_mode = true
 shortcut = SubResource("Shortcut_nofgb")
@@ -271,6 +280,7 @@ text = "GYRO"
 
 [node name="ShowSettingsBtn" type="Button" parent="HBoxContainer" unique_id=795607795]
 layout_mode = 2
+size_flags_horizontal = 3
 focus_mode = 0
 toggle_mode = true
 shortcut = SubResource("Shortcut_gr50h")
@@ -278,11 +288,14 @@ text = "SETTINGS"
 
 [node name="3DModelView" parent="." unique_id=1552232 instance=ExtResource("3_exayt")]
 visible = false
-layout_mode = 0
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.549
+anchor_bottom = 0.88100004
 offset_left = 9.0
 offset_top = 39.0
-offset_right = 808.0
-offset_bottom = 571.0
+offset_right = 174.45398
+offset_bottom = 0.11199951
 
 [node name="MissionControl" parent="." unique_id=1671618797 instance=ExtResource("4_wrhi8")]
 visible = false
@@ -291,29 +304,29 @@ layout_mode = 0
 [node name="BatteryMonitor" parent="." unique_id=576377510 instance=ExtResource("13_gec13")]
 visible = false
 layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
+anchors_preset = -1
+anchor_left = 0.906
+anchor_top = 0.78900003
 anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -652.0
-offset_top = -396.0
-offset_right = -218.0
-offset_bottom = -45.0
+anchor_bottom = 0.94600004
+offset_left = -330.52405
+offset_top = -249.27203
+offset_right = -5.0
+offset_bottom = -0.0079956055
 grow_horizontal = 0
 grow_vertical = 0
 
 [node name="VelMonitor" parent="." unique_id=1273856176 instance=ExtResource("6_wqihy")]
 visible = false
 layout_mode = 1
-anchors_preset = 6
+anchors_preset = -1
 anchor_left = 1.0
-anchor_top = 0.5
-anchor_bottom = 0.5
+anchor_top = 0.179
+anchor_bottom = 0.179
 offset_left = -440.0
-offset_top = -208.0
+offset_top = 0.0079956055
 offset_right = -9.0
-offset_bottom = 213.0
+offset_bottom = 421.008
 grow_horizontal = 0
 
 [node name="ZedMonitor" parent="." unique_id=674057008 instance=ExtResource("10_ypnjt")]
@@ -358,6 +371,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 10.0
 offset_top = 36.0
+offset_right = -788.0
 offset_bottom = -133.0
 grow_vertical = 2
 mouse_filter = 2
